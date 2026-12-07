@@ -64,6 +64,7 @@
 
             <p id="groceryMessage"></p>
             <ul id="groceryItems"></ul>
+            <button type="button" id="removeAllButton" hidden>Remove All</button>
 
         </section>
 
@@ -86,6 +87,7 @@ const form = document.getElementById('groceryForm');
 const input = document.getElementById('groceryInput');
 const list = document.getElementById('groceryItems');
 const message = document.getElementById('groceryMessage');
+const removeAllButton = document.getElementById('removeAllButton');
 
 // Automatically identify grocery categories
 function getCategory(itemName) {
@@ -221,6 +223,8 @@ async function loadItems() {
             ? `${data.items.length} item(s) on your list.`
             : 'Your grocery list is empty.';
 
+        removeAllButton.hidden = data.items.length === 0;
+
     } catch (error) {
         console.error(error);
         message.textContent = 'Could not load grocery list. Check your backend.';
@@ -258,6 +262,20 @@ form.addEventListener('submit', async event => {
         input.value = '';
         loadItems();
 
+    } catch (error) {
+        message.textContent = 'Could not connect to the backend.';
+    }
+});
+
+// Remove all grocery items
+removeAllButton.addEventListener('click', async () => {
+    const user = getUser();
+
+    if (!user || !confirm('Remove all items from your grocery list?')) return;
+
+    try {
+        await fetch(`${API}/${user.id}`, { method: 'DELETE' });
+        loadItems();
     } catch (error) {
         message.textContent = 'Could not connect to the backend.';
     }

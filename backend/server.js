@@ -305,6 +305,16 @@ app.delete('/api/grocery/:userId/:itemId', (req, res) => {
     });
 });
 
+// Remove all grocery items for a user
+app.delete('/api/grocery/:userId', (req, res) => {
+    db.prepare(`
+        DELETE FROM grocery_items
+        WHERE user_id = ?
+    `).run(req.params.userId);
+
+    res.json({ success: true, message: 'Grocery list cleared.' });
+});
+
 // Start the server
 app.listen(PORT, () => {
     console.log(`NutriPlan server running at http://localhost:${PORT}`);
