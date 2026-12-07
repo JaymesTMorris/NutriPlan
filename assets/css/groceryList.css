@@ -154,6 +154,10 @@ body {
     cursor: pointer;
 }
 
+button:hover {
+    background-color: #4b7832;
+}
+
 #groceryItems input[type="checkbox"] {
     margin-right: 10px;
     accent-color: #5d913e;
@@ -161,6 +165,14 @@ body {
 
 .groceryButton:hover {
     background-color: #4b7832;
+}
+
+#removeAllButton {
+    background-color: #d9534f;
+}
+
+#removeAllButton:hover {
+    background-color: #c9302c;
 }
 
 button{

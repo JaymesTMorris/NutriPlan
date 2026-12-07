@@ -56,30 +56,20 @@
                 <input
                     type="text"
                     id="groceryInput"
+                    style="width: 20%;"
                     placeholder="Enter grocery item..."
                     required
                 >
                 <button type="submit">Add Item</button>
+                <button type="button" id="removeAllButton" hidden>Remove All</button>
             </form>
 
             <p id="groceryMessage"></p>
             <ul id="groceryItems"></ul>
-            <button type="button" id="removeAllButton" hidden>Remove All</button>
 
         </section>
 
     </main>
-
-    <!-- Footer -->
-    <footer>
-
-        <div class="logo">
-            <img src="assets/images/logo.png" alt="NutriPlan Logo">
-        </div>
-
-        <p>2026 NutriPlan</p>
-
-    </footer>
 
 <script>
 const API = 'http://localhost:3000/api/grocery';
