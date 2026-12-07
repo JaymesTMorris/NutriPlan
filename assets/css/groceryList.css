@@ -12,6 +12,21 @@ body {
     line-height: 1.6;
 }
 
+.grocery-category {
+    font-weight: bold;
+    margin-top: 20px;
+    color: #344d38;
+}
+
+#removeAllBtn {
+    background-color: #d9534f;
+    border: none;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
 /* Navigation */
 .navbar {
     width: 100%;
